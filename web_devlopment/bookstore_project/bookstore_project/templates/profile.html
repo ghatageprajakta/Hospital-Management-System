@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block title %}{{ request.user.username }} — Profile{% endblock %}
+{% block content %}
+
+<div style="max-width:700px;margin:0 auto;">
+
+    <!-- Profile Card -->
+    <div style="background:#fff;border-radius:24px;padding:32px;box-shadow:0 8px 32px rgba(167,139,250,0.13);margin-bottom:24px;">
+        <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+
+            <!-- Profile Photo -->
+            <div style="flex-shrink:0;">
+                {% if profile.photo %}
+                    <img src="{{ profile.photo.url }}" alt="Profile"
+                         style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid #ede9fe;box-shadow:0 4px 16px rgba(167,139,250,0.3);">
+                {% else %}
+                    <div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#ee6fa3,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#fff;box-shadow:0 4px 16px rgba(167,139,250,0.3);">
+                        {{ request.user.username|first|upper }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- User Info -->
+            <div style="flex:1;">
+                <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#1e1b2e;margin-bottom:4px;">
+                    {% if request.user.first_name %}
+                        {{ request.user.first_name }} {{ request.user.last_name }}
+                    {% else %}
+                        {{ request.user.username }}
+                    {% endif %}
+                </h2>
+                <div style="color:#9089a8;font-size:0.88rem;margin-bottom:4px;">@{{ request.user.username }}</div>
+                {% if request.user.email %}
+                    <div style="color:#9089a8;font-size:0.88rem;margin-bottom:8px;">📧 {{ request.user.email }}</div>
+                {% endif %}
+                {% if profile.phone %}
+                    <div style="color:#9089a8;font-size:0.88rem;margin-bottom:8px;">📞 {{ profile.phone }}</div>
+                {% endif %}
+                {% if profile.bio %}
+                    <p style="color:#2d2640;font-size:0.9rem;margin-top:8px;">{{ profile.bio }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Edit Button -->
+            <div>
+                <a href="{% url 'edit_profile' %}"
+                   style="padding:10px 22px;background:linear-gradient(135deg,#ee6fa3,#7c3aed);color:#fff;border-radius:12px;text-decoration:none;font-weight:600;font-size:0.88rem;">
+                    ✏️ Edit Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+   <!-- Profile Completion Bar -->
+<div style="background:#fff;border-radius:18px;padding:20px 24px;box-shadow:0 4px 16px rgba(167,139,250,0.1);margin-bottom:20px;">
+
+    <div style="display:flex;align-items:center;gap:20px;margin-bottom:16px;">
+
+        <!-- SVG Circle -->
+        <div style="position:relative;width:80px;height:80px;flex-shrink:0;">
+            <svg width="80" height="80" viewBox="0 0 80 80" style="transform:rotate(-90deg);">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#2563eb" stroke-width="8"/>
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#ef4444" stroke-width="8"
+                        stroke-linecap="round"
+                        stroke-dasharray="213.6"
+                        stroke-dashoffset="{% widthratio completion 100 213.6 %}"/>
+            </svg>
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-weight:900;font-size:0.95rem;color:#7c3aed;">
+                {{ completion }}%
+            </div>
+        </div>
+
+        <!-- Right Text -->
+        <div>
+            <div style="font-weight:700;color:#1e1b2e;font-size:0.95rem;margin-bottom:4px;">Profile Completion</div>
+            {% if completion == 100 %}
+                <div style="font-size:0.82rem;color:#166534;font-weight:600;">🎉 100% Complete!</div>
+            {% else %}
+                <div style="font-size:0.82rem;color:#9089a8;margin-bottom:4px;">Fill remaining details</div>
+                <a href="{% url 'edit_profile' %}" style="font-size:0.82rem;color:#7c3aed;font-weight:600;text-decoration:none;">Complete profile →</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Checklist -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        {% if request.user.first_name %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#f0fdf4;color:#166534;">✅ Name</span>
+        {% else %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#fef2f2;color:#991b1b;">❌ Name</span>
+        {% endif %}
+        {% if request.user.email %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#f0fdf4;color:#166534;">✅ Email</span>
+        {% else %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#fef2f2;color:#991b1b;">❌ Email</span>
+        {% endif %}
+        {% if profile.photo %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#f0fdf4;color:#166534;">✅ Photo</span>
+        {% else %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#fef2f2;color:#991b1b;">❌ Photo</span>
+        {% endif %}
+        {% if profile.phone %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#f0fdf4;color:#166534;">✅ Phone</span>
+        {% else %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#fef2f2;color:#991b1b;">❌ Phone</span>
+        {% endif %}
+        {% if profile.bio %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#f0fdf4;color:#166534;">✅ Bio</span>
+        {% else %}
+            <span style="font-size:0.78rem;padding:3px 10px;border-radius:20px;background:#fef2f2;color:#991b1b;">❌ Bio</span>
+        {% endif %}
+    </div>
+
+</div>
+
+        {% if completion < 100 %}
+            <a href="{% url 'edit_profile' %}"
+               style="display:inline-block;margin-top:12px;font-size:0.82rem;color:#7c3aed;font-weight:600;text-decoration:none;">
+                Complete your profile →
+            </a>
+        {% else %}
+            <div style="margin-top:10px;font-size:0.82rem;color:#166534;font-weight:600;">🎉 Profile 100% complete!</div>
+        {% endif %}
+    </div>
+
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
+        <div style="background:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:0 4px 16px rgba(167,139,250,0.1);">
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#ee6fa3;">{{ cart.get_total_items }}</div>
+            <div style="color:#9089a8;font-size:0.82rem;margin-top:4px;">Items in Cart</div>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:0 4px 16px rgba(167,139,250,0.1);">
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#7c3aed;">£{{ cart.get_total }}</div>
+            <div style="color:#9089a8;font-size:0.82rem;margin-top:4px;">Cart Total</div>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:0 4px 16px rgba(167,139,250,0.1);">
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#ee6fa3;">📚</div>
+            <div style="color:#9089a8;font-size:0.82rem;margin-top:4px;">Book Lover</div>
+        </div>
+    </div>
+
+    <!-- Cart Items Preview -->
+    {% if cart.items.all %}
+    <div style="background:#fff;border-radius:24px;padding:24px;box-shadow:0 4px 16px rgba(167,139,250,0.1);">
+        <h5 style="font-family:'Playfair Display',serif;font-weight:900;color:#1e1b2e;margin-bottom:16px;">🛒 Cart Items</h5>
+        {% for item in cart.items.all %}
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f3f4f6;">
+            <img src="{{ item.book.image_url }}" style="width:45px;height:55px;object-fit:cover;border-radius:8px;">
+            <div style="flex:1;">
+                <div style="font-size:0.88rem;font-weight:600;color:#1e1b2e;">{{ item.book.title|truncatechars:40 }}</div>
+                <div style="font-size:0.8rem;color:#9089a8;">Qty: {{ item.quantity }}</div>
+            </div>
+            <div style="font-weight:700;color:#ee6fa3;">£{{ item.get_subtotal }}</div>
+        </div>
+        {% endfor %}
+        <a href="{% url 'cart' %}" style="display:block;text-align:center;margin-top:16px;padding:10px;background:linear-gradient(135deg,#ee6fa3,#7c3aed);color:#fff;border-radius:12px;text-decoration:none;font-weight:600;font-size:0.88rem;">
+            View Full Cart →
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

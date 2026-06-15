@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <title>Mysite</title>
+    <style type="text/css">
+      body {
+         background-color: linen;
+      }
+ 
+      th{
+         border: 1px solid black;
+         background-color: cyan;
+      }
+      table{
+         margin-left: auto;
+         margin-right: auto;
+         width: 80%;
+ 
+      }
+      table, td {
+         border: 1px solid black;
+         border-radius: 10px;
+         padding: 15px;
+         background-color: lightskyblue;
+         align-content: center;
+      }
+      th, td {
+         padding-top: 10px;
+         padding-bottom: 20px;
+         padding-left: 30px;
+         padding-right: 40px;
+ 
+      }
+ 
+      .topnav {
+            overflow: hidden;
+            background-color: #333;
+ 
+            }
+ 
+            .topnav a {
+            float: left;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            align-content: center;
+            }
+ 
+            .topnav a:hover {
+            background-color: #ddd;
+            color: black;
+            }
+ 
+            .topnav a.active {
+            background-color: #4CAF50;
+            color: white;
+            }
+ 
+            form, label{
+             border: 1px solid black;
+             border-radius: 10px;
+             padding: 15px;
+             background-color: lightskyblue;
+             align-content: center;
+             margin-left: auto;
+             margin-right: auto;
+             width: 80%;
+            }
+            input{
+                border: 1px solid black;
+                border-radius: 10px;
+                padding: 15px;
+                background-color: whitesmoke;
+                align-content: center;
+                margin-left: auto;
+                margin-right: auto;
+                width: 80%;
+            }
+            mark {
+                background-color: yellow;
+                color: black;
+                font-weight: bold;
+            }
+ 
+   </style>
+</head>
+<body>
+    <div class="topnav">
+            <a class="active" href="{{ url_for('index') }}">Home</a>
+            <a href = "{{ url_for('new') }}" style="color:white;">Add Student</a>)
+        </div>
+ 
+    
+    
+        <div class="main-content">
+            
+            <form method="post" action="{{ url_for('delete_student', student_id=student.id) }}">
+                <h2>Delete Student</h2>
+                <p>Are you sure you want to delete student <mark>'{{ student.name }}'</mark>?</p>
+                <button type="submit" style="font-size:24px; background-color:lightskyblue;border-radius:1px solid black;border-radius: 10px;">Delete</button>
+                <a href="{{ url_for('index') }}" style="font-size:24px; color: black;border-radius:1px solid black;border-radius: 10px;">Back to Home</a>
+            </form>
+            
+        </div>
+        <div class="sidebar">
+            <!-- Sidebar content (if any) -->
+        </div>
+    </div>
+    
+</body>
+</html>

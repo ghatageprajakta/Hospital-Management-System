@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home{% endblock title %}
+{% block content %}
+<h1>HomePage</h1>
+<img class="bookcover" src="{% static 'images/django_1.jpg' %}">
+{% if user.is_authenticated %}
+    <p>Hi {{ user.email }}</p>
+    <p><a href="#">Logout</a></p>
+{% else %}
+    <p>You're not logged in</p>
+    <p><a href="#">Log in</a> | <a href="#">Log in</a></p>
+    
+{% endif %}
+{% endblock content %}

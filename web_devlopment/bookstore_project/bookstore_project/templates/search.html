@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Search — Bookish{% endblock %}
+{% block content %}
+
+<div class="section-title">
+    {% if query %}
+        Search: <span>"{{ query }}"</span>
+    {% else %}
+        Search Books 
+    {% endif %}
+</div>
+
+{% if query %}
+    <p style="color:#9089a8;margin-bottom:20px;">{{ books|length }} result(s) found</p>
+{% endif %}
+
+{% if books %}
+<div class="books-grid">
+{% for book in books %}
+<div class="book-card">
+    <a href="{% url 'book_detail' book.pk %}">
+        <img class="book-card-img" src="{{ book.image_url }}" alt="{{ book.title }}" onerror="this.src='https://via.placeholder.com/175x220?text=No+Image'">
+    </a>
+    <div class="book-card-body">
+        <div class="stars">
+            {% for s in book.get_stars %}★{% endfor %}{% for s in book.get_empty_stars %}☆{% endfor %}
+        </div>
+        <a href="{% url 'book_detail' book.pk %}" class="book-title">{{ book.title }}</a>
+        <div class="stock-row">
+            <span class="book-price">£{{ book.price }}</span>
+            {% if book.in_stock %}<span class="badge-in">In Stock</span>{% else %}<span class="badge-out">Out</span>{% endif %}
+        </div>
+        {% if user.is_authenticated %}
+        <a href="{% url 'add_to_cart' book.pk %}" style="display:block;margin-top:8px;padding:7px;background:linear-gradient(135deg,#ee6fa3,#7c3aed);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:0.8rem;text-align:center;">🛒 Add to Cart</a>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+</div>
+
+{% elif query %}
+<div style="text-align:center;padding:60px;background:#fff;border-radius:24px;">
+    <div style="font-size:3rem;"></div>
+    <h4 style="font-family:'Playfair Display',serif;color:#1e1b2e;margin:12px 0 8px;">No results for "{{ query }}"</h4>
+    <p style="color:#9089a8;">Try a different book name</p>
+</div>
+{% endif %}
+
+{% endblock %}

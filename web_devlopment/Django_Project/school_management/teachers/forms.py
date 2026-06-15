@@ -1,0 +1,13 @@
+from django import forms
+from .models import Teacher, Designation
+ 
+class TeacherForm(forms.ModelForm):
+    class Meta:
+        model = Teacher
+        fields = ['name', 'photo', 'date_of_birth', 'designation', 'experties', 'mobile', 'email']
+        
+ 
+class TeacherDesignationForm(forms.ModelForm):
+    class Meta:
+        model = Designation
+        fields = '__all__'

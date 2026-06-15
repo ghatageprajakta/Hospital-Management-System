@@ -1,0 +1,107 @@
+<header>
+  <div class="px-3 py-2 text-bg-dark border-bottom">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between">
+        
+        <a class="navbar-brand" href="{% url 'blogs:index' %}">
+          <h2 class="mb-0">Blog<span style="color: rgb(241, 110, 70);">Spot</span></h2>
+        </a>
+
+        <ul class="nav align-items-center gap-2 mb-0">
+          <li>
+            <a href="{% url 'blogs:index' %}" class="nav-link text-white">
+              <svg
+                class="bi d-block mx-auto mb-1"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <use xlink:href="#home"></use>
+              </svg>
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link text-white">
+              <svg
+                class="bi d-block mx-auto mb-1"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <use xlink:href="#speedometer2"></use>
+              </svg>
+              Blogs
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link text-white">
+              <svg
+                class="bi d-block mx-auto mb-1"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <use xlink:href="#table"></use>
+              </svg>
+              Contacts
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'blogs:signup' %}" class="nav-link text-white">
+              <svg
+                class="bi d-block mx-auto mb-1"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <use xlink:href="#table"></use>
+              </svg>
+              <i class="bi bi-person-circle"></i>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'blogs:signin' %}" class="nav-link text-white">
+              <svg
+                class="bi d-block mx-auto mb-1"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <use xlink:href="#table"></use>
+              </svg>
+              <i class="bi bi-person-circle"></i>
+            </a>
+          </li>
+          {% if user.is_authenticated %}
+          <li>
+            <svg
+                class="bi d-block mx-auto mb-1"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <use xlink:href="#table"></use>
+              </svg>
+            <a href="{% url 'blogs:create' %}" class="nav-link text-white">Create</a>
+          </li>
+          {% else %}
+          <a href="{% url 'blogs:signin' %}" class="nav-link text-white">
+              <svg
+                class="bi d-block mx-auto mb-1"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <use xlink:href="#table"></use>
+              </svg>
+              <i class="bi bi-person-circle"></i>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+</header>
